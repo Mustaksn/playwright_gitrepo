@@ -20,9 +20,9 @@ jobs:
     - name: Run Playwright tests
       run: npm test
       env:
-        DEMOBLAZE_BASE_URL: ${{ vars.DEMOBLAZE_BASE_URL || 'https://www.demoblaze.com' }}
-        DEMOBLAZE_USERNAME: ${{ secrets.DEMOBLAZE_USERNAME }}
-        DEMOBLAZE_PASSWORD: ${{ secrets.DEMOBLAZE_PASSWORD }}
+
+          DEMOBLAZE_USERNAME: ${{ secrets.DEMOBLAZE_USERNAME }}
+          DEMOBLAZE_PASSWORD: ${{ secrets.DEMOBLAZE_PASSWORD }}
     - name: Generate Allure report
       if: always()
       run: npm run allure:generate

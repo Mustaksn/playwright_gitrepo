@@ -9,7 +9,7 @@ exports.LoginPage = class LoginPage {
     }
 
     async gotoLoginPage() {
-        await this.page.goto('/index.html');
+        await this.page.goto('https://www.demoblaze.com/index.html');
     }
 
     async login(username, password) {
