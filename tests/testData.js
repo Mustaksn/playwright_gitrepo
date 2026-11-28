@@ -1,1 +1,3 @@
-exports.productName = 'Nexus 6';
+
+export const productName = 'Samsung galaxy s6';
+
