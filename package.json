@@ -1,10 +1,14 @@
+
 {
   "name": "playwright-automation-28112026",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright automation framework",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:webkit": "playwright test --project=webkit",
+    "test:headed": "playwright test --headed",
     "allure:generate": "allure generate allure-results --clean",
     "allure:open": "allure open allure-report"
   },
