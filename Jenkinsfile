@@ -1,42 +1,43 @@
+
 pipeline {
     agent any
 
     environment {
-        CI = 'true'
         DEMOBLAZE_BASE_URL = 'https://www.demoblaze.com'
     }
 
     stages {
-        stage('Install dependencies and browsers') {
+
+        stage('Checkout Code') {
             steps {
-                script {
-                    if (isUnix()) {
-                        sh 'npm ci'
-                        sh 'npx playwright install --with-deps'
-                    } else {
-                        bat 'npm ci'
-                        bat 'npx playwright install'
-                    }
-                }
+                checkout scm
             }
         }
 
-        stage('Run Playwright tests') {
+        stage('Install Dependencies') {
+            steps {
+                bat 'node --version'
+                bat 'npm --version'
+                bat 'npm ci'
+            }
+        }
+
+        stage('Install Playwright Browsers') {
+            steps {
+                bat 'npx playwright install'
+            }
+        }
+
+        stage('Execute Playwright Tests') {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'demoblaze-login',
+                        credentialsId: 'demoblaze-credentials',
                         usernameVariable: 'DEMOBLAZE_USERNAME',
                         passwordVariable: 'DEMOBLAZE_PASSWORD'
                     )
                 ]) {
-                    script {
-                        if (isUnix()) {
-                            sh 'npm test'
-                        } else {
-                            bat 'npm test'
-                        }
-                    }
+                    bat 'npm test'
                 }
             }
         }
@@ -44,22 +45,18 @@ pipeline {
 
     post {
         always {
-            script {
-                try {
-                    if (fileExists('allure-results')) {
-                        if (isUnix()) {
-                            sh 'npm run allure:generate'
-                        } else {
-                            bat 'npm run allure:generate'
-                        }
-                    }
-                } finally {
-                    archiveArtifacts(
-                        artifacts: 'playwright-report/**,allure-results/**,allure-report/**,test-results/**',
-                        allowEmptyArchive: true
-                    )
-                }
-            }
+            archiveArtifacts(
+                artifacts: 'playwright-report/**,allure-results/**,test-results/**',
+                allowEmptyArchive: true
+            )
+        }
+
+        success {
+            echo 'Playwright automation execution successful!'
+        }
+
+        failure {
+            echo 'Playwright automation execution failed. Check the console output.'
         }
     }
 }
